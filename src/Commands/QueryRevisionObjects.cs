@@ -17,7 +17,7 @@ namespace SourceGit.Commands
             Context = repo;
 
             var builder = new StringBuilder(1024);
-            builder.Append("ls-tree ").Append(sha);
+            builder.Append("ls-tree ").Append(sha.Quoted());
             if (!string.IsNullOrEmpty(parentFolder))
                 builder.Append(" -- ").Append(parentFolder.Quoted());
 
@@ -31,33 +31,57 @@ namespace SourceGit.Commands
             try
             {
                 using var proc = new Process();
+                var captured = proc;
+                var capturedLock = new object();
+
                 proc.StartInfo = CreateGitStartInfo(true);
                 proc.Start();
 
-                while (await proc.StandardOutput.ReadLineAsync().ConfigureAwait(false) is { } line)
-                {
-                    var match = REG_FORMAT().Match(line);
-                    if (!match.Success)
-                        continue;
-
-                    var obj = new Models.Object();
-                    obj.SHA = match.Groups[2].Value;
-                    obj.Type = Models.ObjectType.Blob;
-                    obj.Path = match.Groups[3].Value;
-
-                    obj.Type = match.Groups[1].Value switch
+                using var reg = CancellationToken.CanBeCanceled
+                    ? CancellationToken.Register(() =>
                     {
-                        "blob" => Models.ObjectType.Blob,
-                        "tree" => Models.ObjectType.Tree,
-                        "tag" => Models.ObjectType.Tag,
-                        "commit" => Models.ObjectType.Commit,
-                        _ => obj.Type,
-                    };
+                        lock (capturedLock)
+                        {
+                            if (captured is { HasExited: false })
+                                Native.OS.TerminateProcess(captured);
+                        }
+                    })
+                    : default;
 
-                    outs.Add(obj);
+                try
+                {
+                    while (await proc.StandardOutput.ReadLineAsync(CancellationToken).ConfigureAwait(false) is { } line)
+                    {
+                        var match = REG_FORMAT().Match(line);
+                        if (!match.Success)
+                            continue;
+
+                        var obj = new Models.Object();
+                        obj.SHA = match.Groups[2].Value;
+                        obj.Type = Models.ObjectType.Blob;
+                        obj.Path = match.Groups[3].Value;
+
+                        obj.Type = match.Groups[1].Value switch
+                        {
+                            "blob" => Models.ObjectType.Blob,
+                            "tree" => Models.ObjectType.Tree,
+                            "tag" => Models.ObjectType.Tag,
+                            "commit" => Models.ObjectType.Commit,
+                            _ => obj.Type,
+                        };
+
+                        outs.Add(obj);
+                    }
+
+                    await proc.WaitForExitAsync(CancellationToken).ConfigureAwait(false);
                 }
-
-                await proc.WaitForExitAsync().ConfigureAwait(false);
+                finally
+                {
+                    lock (capturedLock)
+                    {
+                        captured = null;
+                    }
+                }
             }
             catch
             {

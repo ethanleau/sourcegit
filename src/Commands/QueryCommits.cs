@@ -56,33 +56,57 @@ namespace SourceGit.Commands
             try
             {
                 using var proc = new Process();
+                var captured = proc;
+                var capturedLock = new object();
+
                 proc.StartInfo = CreateGitStartInfo(true);
                 proc.Start();
 
+                using var reg = CancellationToken.CanBeCanceled
+                    ? CancellationToken.Register(() =>
+                    {
+                        lock (capturedLock)
+                        {
+                            if (captured is { HasExited: false })
+                                Native.OS.TerminateProcess(captured);
+                        }
+                    })
+                    : default;
+
                 var findHead = false;
-                while (await proc.StandardOutput.ReadLineAsync().ConfigureAwait(false) is { } line)
+                try
                 {
-                    var parts = line.Split('\0');
-                    if (parts.Length != 8)
-                        continue;
+                    while (await proc.StandardOutput.ReadLineAsync(CancellationToken).ConfigureAwait(false) is { } line)
+                    {
+                        var parts = line.Split('\0');
+                        if (parts.Length != 8)
+                            continue;
 
-                    var commit = new Models.Commit() { SHA = parts[0] };
-                    commit.ParseParents(parts[1]);
-                    commit.ParseDecorators(parts[2]);
-                    commit.Author = Models.User.FindOrAdd(parts[3]);
-                    commit.AuthorTime = ulong.Parse(parts[4]);
-                    commit.Committer = Models.User.FindOrAdd(parts[5]);
-                    commit.CommitterTime = ulong.Parse(parts[6]);
-                    commit.Subject = parts[7];
-                    commits.Add(commit);
+                        var commit = new Models.Commit() { SHA = parts[0] };
+                        commit.ParseParents(parts[1]);
+                        commit.ParseDecorators(parts[2]);
+                        commit.Author = Models.User.FindOrAdd(parts[3]);
+                        commit.AuthorTime = ulong.Parse(parts[4]);
+                        commit.Committer = Models.User.FindOrAdd(parts[5]);
+                        commit.CommitterTime = ulong.Parse(parts[6]);
+                        commit.Subject = parts[7];
+                        commits.Add(commit);
 
-                    if (!findHead && commit.IsMerged)
-                        findHead = true;
+                        if (!findHead && commit.IsMerged)
+                            findHead = true;
+                    }
+
+                    await proc.WaitForExitAsync(CancellationToken).ConfigureAwait(false);
+                }
+                finally
+                {
+                    lock (capturedLock)
+                    {
+                        captured = null;
+                    }
                 }
 
-                await proc.WaitForExitAsync().ConfigureAwait(false);
-
-                if (_markMerged && !findHead && commits.Count > 0)
+                if (_markMerged && !findHead && commits.Count > 0 && !CancellationToken.IsCancellationRequested)
                 {
                     var set = await new QueryCurrentBranchCommitHashes(WorkingDirectory, commits[^1].CommitterTime)
                         .GetResultAsync()
@@ -98,9 +122,14 @@ namespace SourceGit.Commands
                     }
                 }
             }
+            catch (OperationCanceledException)
+            {
+                // Ignored when canceled
+            }
             catch (Exception e)
             {
-                RaiseException($"Failed to query commits. Reason: {e.Message}");
+                if (!CancellationToken.IsCancellationRequested)
+                    RaiseException($"Failed to query commits. Reason: {e.Message}");
             }
 
             return commits;

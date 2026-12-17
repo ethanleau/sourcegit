@@ -77,10 +77,24 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _commitDetailFilesLeftWidth, value);
         }
 
+        public GridLength FilesLeftWidth
+        {
+            get => _filesLeftWidth;
+            set => SetProperty(ref _filesLeftWidth, value);
+        }
+
+        public GridLength FilesHistoryHeight
+        {
+            get => _filesHistoryHeight;
+            set => SetProperty(ref _filesHistoryHeight, value);
+        }
+
         private GridLength _workingCopyLeftWidth = new GridLength(300, GridUnitType.Pixel);
         private GridLength _stashesLeftWidth = new GridLength(300, GridUnitType.Pixel);
         private GridLength _commitDetailChangesLeftWidth = new GridLength(256, GridUnitType.Pixel);
         private GridLength _commitDetailFilesLeftWidth = new GridLength(256, GridUnitType.Pixel);
+        private GridLength _filesLeftWidth = new GridLength(300, GridUnitType.Pixel);
+        private GridLength _filesHistoryHeight = new GridLength(240, GridUnitType.Pixel);
         private bool _isSidebarCollapsedInLocalChanges = false;
     }
 }

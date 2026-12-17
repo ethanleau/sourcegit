@@ -49,6 +49,12 @@ namespace SourceGit.Commands
             return true;
         }
 
+        public static async Task<bool> ProcessSingleDiffAsync(string repo, Models.DiffOption opt, string saveTo)
+        {
+            await using var sw = File.Create(saveTo);
+            return await ProcessSingleChangeAsync(repo, opt, sw);
+        }
+
         private static async Task<bool> ProcessSingleChangeAsync(string repo, Models.DiffOption opt, FileStream writer)
         {
             var starter = new ProcessStartInfo();

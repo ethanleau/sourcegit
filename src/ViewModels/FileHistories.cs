@@ -25,6 +25,11 @@ namespace SourceGit.ViewModels
 
     public class FileHistoriesSingleRevision : ObservableObject
     {
+        public Models.FileVersion Revision
+        {
+            get => _revision;
+        }
+
         public bool IsDiffMode
         {
             get => _viewMode.IsDiff;
@@ -33,6 +38,7 @@ namespace SourceGit.ViewModels
                 if (_viewMode.IsDiff != value)
                 {
                     _viewMode.IsDiff = value;
+                    OnPropertyChanged();
                     RefreshViewContent();
                 }
             }
@@ -205,14 +211,13 @@ namespace SourceGit.ViewModels
         public async Task<bool> SaveAsPatch(string saveTo)
         {
             return await Commands.SaveChangesAsPatch
-                .ProcessRevisionCompareChangesAsync(_repo, _changes, _startPoint.SHA, _endPoint.SHA, saveTo)
+                .ProcessSingleDiffAsync(_repo, new Models.DiffOption(_startPoint, _endPoint), saveTo)
                 .ConfigureAwait(false);
         }
 
         private string _repo = null;
         private Models.FileVersion _startPoint = null;
         private Models.FileVersion _endPoint = null;
-        private List<Models.Change> _changes = [];
         private DiffContext _viewContent = null;
     }
 

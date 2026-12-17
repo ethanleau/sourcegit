@@ -10,7 +10,7 @@ namespace SourceGit.Commands
         {
             WorkingDirectory = repo;
             Context = repo;
-            Args = $"ls-tree -r --name-only {revision}";
+            Args = $"ls-tree -r --name-only {revision.Quoted()}";
         }
 
         public async Task<List<string>> GetResultAsync()
@@ -20,13 +20,37 @@ namespace SourceGit.Commands
             try
             {
                 using var proc = new Process();
+                var captured = proc;
+                var capturedLock = new object();
+
                 proc.StartInfo = CreateGitStartInfo(true);
                 proc.Start();
 
-                while (await proc.StandardOutput.ReadLineAsync().ConfigureAwait(false) is { Length: > 0 } line)
-                    outs.Add(line);
+                using var reg = CancellationToken.CanBeCanceled
+                    ? CancellationToken.Register(() =>
+                    {
+                        lock (capturedLock)
+                        {
+                            if (captured is { HasExited: false })
+                                Native.OS.TerminateProcess(captured);
+                        }
+                    })
+                    : default;
 
-                await proc.WaitForExitAsync().ConfigureAwait(false);
+                try
+                {
+                    while (await proc.StandardOutput.ReadLineAsync(CancellationToken).ConfigureAwait(false) is { Length: > 0 } line)
+                        outs.Add(line);
+
+                    await proc.WaitForExitAsync(CancellationToken).ConfigureAwait(false);
+                }
+                finally
+                {
+                    lock (capturedLock)
+                    {
+                        captured = null;
+                    }
+                }
             }
             catch
             {

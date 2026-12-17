@@ -112,6 +112,17 @@
             </Border>
           </Grid>
         </ListBoxItem>
+
+        <ListBoxItem ToolTip.Placement="Right">
+          <ToolTip.Tip>
+            <TextBlock>
+              <Run Text="{DynamicResource Text.Files}" Foreground="{DynamicResource Brush.FG1}"/>
+              <Run Text=" "/>
+              <Run Text="{OnPlatform Ctrl+4, macOS=⌘+4}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+            </TextBlock>
+          </ToolTip.Tip>
+          <Path Classes="icon" Data="{StaticResource Icons.Folder}"/>
+        </ListBoxItem>
       </ListBox>
       
       <Button Grid.Row="2"
@@ -862,6 +873,11 @@
               <!-- Stashes Page -->
               <Border IsVisible="{Binding IsStashesVisible, Mode=OneWay}" PropertyChanged="OnRightPagePropertyChanged">
                 <v:StashesPage DataContext="{Binding StashesPage, Mode=OneWay}"/>
+              </Border>
+
+              <!-- Files Page -->
+              <Border IsVisible="{Binding IsFilesVisible, Mode=OneWay}" PropertyChanged="OnRightPagePropertyChanged">
+                <v:FilesPage DataContext="{Binding FilesPage, Mode=OneWay}"/>
               </Border>
 
               <!-- Auto-Fetch Notification -->

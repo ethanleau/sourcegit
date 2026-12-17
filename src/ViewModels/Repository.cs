@@ -97,6 +97,10 @@ namespace SourceGit.ViewModels
                     OnPropertyChanged(nameof(IsDashboardVisible));
                     OnPropertyChanged(nameof(IsWorkingCopyVisible));
                     OnPropertyChanged(nameof(IsStashesVisible));
+                    OnPropertyChanged(nameof(IsFilesVisible));
+
+                    if (value == 3)
+                        _filesPage?.OnActivated();
                 }
             }
         }
@@ -116,6 +120,11 @@ namespace SourceGit.ViewModels
             get => _stashesPage;
         }
 
+        public FilesPage FilesPage
+        {
+            get => _filesPage;
+        }
+
         public bool IsDashboardVisible
         {
             get => SelectedViewIndex == 0;
@@ -129,6 +138,11 @@ namespace SourceGit.ViewModels
         public bool IsStashesVisible
         {
             get => SelectedViewIndex == 2;
+        }
+
+        public bool IsFilesVisible
+        {
+            get => SelectedViewIndex == 3;
         }
 
         public string Filter
@@ -556,6 +570,7 @@ namespace SourceGit.ViewModels
             _histories = new Histories(this);
             _workingCopy = new WorkingCopy(this) { CommitMessage = _uiStates.LastCommitMessage };
             _stashesPage = new StashesPage(this);
+            _filesPage = new FilesPage(this);
             _selectedViewIndex = Preferences.Instance.ShowLocalChangesByDefault ? 1 : 0;
             _lastFetchTime = DateTime.Now;
             _autoFetchTimer = new Timer(AutoFetchByTimer, null, 5000, 5000);
@@ -585,6 +600,7 @@ namespace SourceGit.ViewModels
             if (_cancellationRefreshStashes is { IsCancellationRequested: false })
                 _cancellationRefreshStashes.Cancel();
 
+            _filesPage?.Close();
             _watcher?.Dispose();
             _autoFetchTimer.Dispose();
         }
@@ -738,6 +754,9 @@ namespace SourceGit.ViewModels
             RefreshWorktrees();
             RefreshWorkingCopyChanges();
             RefreshStashes();
+
+            if (IsFilesVisible)
+                _filesPage?.Refresh();
 
             Task.Run(async () =>
             {
@@ -1299,6 +1318,8 @@ namespace SourceGit.ViewModels
                     if (_workingCopy != null)
                         _workingCopy.HasRemotes = remotes.Count > 0;
 
+                    _filesPage?.OnRefsUpdated(branches, CurrentBranch, _tags);
+
                     var hasPendingPullOrPush = CurrentBranch?.IsTrackStatusVisible ?? false;
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasPendingPullOrPush, !hasPendingPullOrPush);
                 });
@@ -1334,6 +1355,7 @@ namespace SourceGit.ViewModels
                     Tags = tags;
                     VisibleTags = BuildVisibleTags();
                     ValidateHistoryFilters(false);
+                    _filesPage?.OnRefsUpdated(_branches, _currentBranch, tags);
                 });
             }, token);
         }
@@ -1488,6 +1510,7 @@ namespace SourceGit.ViewModels
                         return;
 
                     _workingCopy.SetData(changes);
+                    _filesPage?.OnWorkingCopyChangesUpdated(changes);
                     LocalChangesCount = changes.Count;
                     OnPropertyChanged(nameof(InProgressContext));
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasLocalChanges, changes.Count == 0);
@@ -2093,6 +2116,7 @@ namespace SourceGit.ViewModels
         private Histories _histories = null;
         private WorkingCopy _workingCopy = null;
         private StashesPage _stashesPage = null;
+        private FilesPage _filesPage = null;
         private int _selectedViewIndex = 0;
 
         private int _localBranchesCount = 0;

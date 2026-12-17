@@ -471,6 +471,17 @@
   <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">子模块</x:String>
   <x:String x:Key="Text.FileModeChange.Symlink" xml:space="preserve">符号链接</x:String>
   <x:String x:Key="Text.FileModeChange.Unknown" xml:space="preserve">未知</x:String>
+  <x:String x:Key="Text.Files" xml:space="preserve">文件目录</x:String>
+  <x:String x:Key="Text.Files.FolderLocalChanges" xml:space="preserve">{0} 处本地修改</x:String>
+  <x:String x:Key="Text.Files.LocalChangesEntry" xml:space="preserve">本地未提交更改</x:String>
+  <x:String x:Key="Text.Files.NoHistory" xml:space="preserve">暂无提交历史</x:String>
+  <x:String x:Key="Text.Files.OpenInNewWindow" xml:space="preserve">在新窗口中打开历史</x:String>
+  <x:String x:Key="Text.Files.OpenInWorkingCopy" xml:space="preserve">前往工作区变更</x:String>
+  <x:String x:Key="Text.Files.Refresh" xml:space="preserve">刷新文件目录</x:String>
+  <x:String x:Key="Text.Files.ResetToRevisionSuccess" xml:space="preserve">已将文件重置到选中版本。</x:String>
+  <x:String x:Key="Text.Files.SearchRef" xml:space="preserve">搜索分支 / 标签...</x:String>
+  <x:String x:Key="Text.Files.SwitchRef" xml:space="preserve">切换分支 / 标签</x:String>
+  <x:String x:Key="Text.Files.Welcome" xml:space="preserve">选择左侧文件或文件夹以查看提交历史</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">GIT工作流</x:String>
   <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">开发分支 ：</x:String>
   <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">特性分支 ：</x:String>
@@ -579,6 +590,7 @@
   <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">打开/关闭搜索提交面板</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewChanges" xml:space="preserve">显示本地更改</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewDashboard" xml:space="preserve">显示仪表盘</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewFiles" xml:space="preserve">显示文件目录</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">显示贮藏列表</x:String>
   <x:String x:Key="Text.Hunk.Discard" xml:space="preserve">丢弃</x:String>
   <x:String x:Key="Text.Hunk.Stage" xml:space="preserve">暂存</x:String>

@@ -467,6 +467,17 @@
   <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">Submodule</x:String>
   <x:String x:Key="Text.FileModeChange.Symlink" xml:space="preserve">Symlink</x:String>
   <x:String x:Key="Text.FileModeChange.Unknown" xml:space="preserve">Unknown</x:String>
+  <x:String x:Key="Text.Files" xml:space="preserve">Files</x:String>
+  <x:String x:Key="Text.Files.FolderLocalChanges" xml:space="preserve">{0} local change(s)</x:String>
+  <x:String x:Key="Text.Files.LocalChangesEntry" xml:space="preserve">Local Changes (Uncommitted)</x:String>
+  <x:String x:Key="Text.Files.NoHistory" xml:space="preserve">NO COMMIT HISTORY</x:String>
+  <x:String x:Key="Text.Files.OpenInNewWindow" xml:space="preserve">Open History in New Window</x:String>
+  <x:String x:Key="Text.Files.OpenInWorkingCopy" xml:space="preserve">Open Local Changes</x:String>
+  <x:String x:Key="Text.Files.Refresh" xml:space="preserve">Refresh File Tree</x:String>
+  <x:String x:Key="Text.Files.ResetToRevisionSuccess" xml:space="preserve">Reset file to selected revision successfully.</x:String>
+  <x:String x:Key="Text.Files.SearchRef" xml:space="preserve">Filter branches / tags...</x:String>
+  <x:String x:Key="Text.Files.SwitchRef" xml:space="preserve">Switch Branch / Tag</x:String>
+  <x:String x:Key="Text.Files.Welcome" xml:space="preserve">SELECT A FILE OR FOLDER TO VIEW ITS HISTORY</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-Flow</x:String>
   <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">Development Branch:</x:String>
   <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">Feature:</x:String>
@@ -575,6 +586,7 @@
   <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">Toggle commit search panel</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewChanges" xml:space="preserve">Switch to 'Local Changes'</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewDashboard" xml:space="preserve">Switch to 'Dashboard'</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewFiles" xml:space="preserve">Switch to 'Files'</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">Switch to 'Stashes'</x:String>
   <x:String x:Key="Text.Hunk.Discard" xml:space="preserve">Discard</x:String>
   <x:String x:Key="Text.Hunk.Stage" xml:space="preserve">Stage</x:String>

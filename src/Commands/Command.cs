@@ -138,6 +138,9 @@ namespace SourceGit.Commands
             using var proc = new Process();
             proc.StartInfo = CreateGitStartInfo(true);
 
+            var captured = new CapturedProcess() { Process = proc };
+            var capturedLock = new object();
+
             try
             {
                 proc.Start();
@@ -147,18 +150,47 @@ namespace SourceGit.Commands
                 return Result.Failed(e.Message);
             }
 
-            var stdOutTask = proc.StandardOutput.ReadToEndAsync(CancellationToken);
-            var stdErrTask = proc.StandardError.ReadToEndAsync(CancellationToken);
-            var waitForExitTask = proc.WaitForExitAsync(CancellationToken);
+            using var reg = CancellationToken.CanBeCanceled
+                ? CancellationToken.Register(() =>
+                {
+                    lock (capturedLock)
+                    {
+                        if (captured is { Process: { HasExited: false } })
+                            Native.OS.TerminateProcess(captured.Process);
+                    }
+                })
+                : default;
 
-            await Task.WhenAll(stdOutTask, stdErrTask, waitForExitTask).ConfigureAwait(false);
-
-            return new Result
+            try
             {
-                IsSuccess = proc.ExitCode == 0,
-                StdOut = await stdOutTask.ConfigureAwait(false),
-                StdErr = await stdErrTask.ConfigureAwait(false)
-            };
+                var stdOutTask = proc.StandardOutput.ReadToEndAsync(CancellationToken);
+                var stdErrTask = proc.StandardError.ReadToEndAsync(CancellationToken);
+                var waitForExitTask = proc.WaitForExitAsync(CancellationToken);
+
+                await Task.WhenAll(stdOutTask, stdErrTask, waitForExitTask).ConfigureAwait(false);
+
+                return new Result
+                {
+                    IsSuccess = proc.ExitCode == 0,
+                    StdOut = await stdOutTask.ConfigureAwait(false),
+                    StdErr = await stdErrTask.ConfigureAwait(false)
+                };
+            }
+            catch (OperationCanceledException)
+            {
+                return Result.Failed("Canceled");
+            }
+            catch (Exception e)
+            {
+                return Result.Failed(e.Message);
+            }
+            finally
+            {
+                lock (capturedLock)
+                {
+                    captured.Process = null;
+                }
+            }
         }
 
         protected ProcessStartInfo CreateGitStartInfo(bool redirect)
