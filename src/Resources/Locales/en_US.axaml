@@ -55,9 +55,80 @@
   <x:String x:Key="Text.Bisect.WaitingForFirstGood">Bisecting. Mark current commit as good or bad and checkout another one.</x:String>
   <x:String x:Key="Text.Bisect.WaitingForMark">Bisecting. Is current HEAD good or bad?</x:String>
   <x:String x:Key="Text.Blame" xml:space="preserve">Blame</x:String>
+  <x:String x:Key="Text.Blame.AllAuthors" xml:space="preserve">All Authors</x:String>
+  <x:String x:Key="Text.Blame.AuthorFilter.Tip" xml:space="preserve">Highlight and filter commits by author</x:String>
   <x:String x:Key="Text.Blame.BlameOnPreviousRevision" xml:space="preserve">Blame on Previous Revision</x:String>
+  <x:String x:Key="Text.Blame.BranchHistory" xml:space="preserve">Branch</x:String>
+  <x:String x:Key="Text.Blame.BranchHistory.Tip" xml:space="preserve">Toggle between Branch / Full History (trace across merges) and Direct History (--first-parent)</x:String>
+  <x:String x:Key="Text.Blame.ClearAuthorFilter" xml:space="preserve">Clear Author Filter</x:String>
+  <x:String x:Key="Text.Blame.ColorByAuthor" xml:space="preserve">By Author</x:String>
+  <x:String x:Key="Text.Blame.ColorByAuthor.Tip" xml:space="preserve">Color-code lines by author</x:String>
+  <x:String x:Key="Text.Blame.CopySHA" xml:space="preserve">Copy Commit SHA</x:String>
+  <x:String x:Key="Text.Blame.Field.Author" xml:space="preserve">Author:</x:String>
+  <x:String x:Key="Text.Blame.Field.Commit" xml:space="preserve">Commit:</x:String>
+  <x:String x:Key="Text.Blame.Field.Path" xml:space="preserve">Path:</x:String>
+  <x:String x:Key="Text.Blame.Field.Refs" xml:space="preserve">Refs:</x:String>
+  <x:String x:Key="Text.Blame.Field.RenamedFrom" xml:space="preserve">Renamed:</x:String>
+  <x:String x:Key="Text.Blame.FilterByAuthor" xml:space="preserve">Filter by Author: {0}</x:String>
+  <x:String x:Key="Text.Blame.Find" xml:space="preserve">Find in File (Ctrl+F)</x:String>
+  <x:String x:Key="Text.Blame.FirstRevision" xml:space="preserve">First Revision (#1)</x:String>
+  <x:String x:Key="Text.Blame.GotoLine" xml:space="preserve">Go to Line (Ctrl+G)</x:String>
   <x:String x:Key="Text.Blame.IgnoreWhitespace">Ignore whitespace changes</x:String>
+  <x:String x:Key="Text.Blame.InspectBefore" xml:space="preserve">Before</x:String>
+  <x:String x:Key="Text.Blame.JumpBeforeRevision" xml:space="preserve">Inspect Before This Change ({0} {1})</x:String>
+  <x:String x:Key="Text.Blame.JumpSliderHere" xml:space="preserve">Jump Slider Here</x:String>
+  <x:String x:Key="Text.Blame.JumpToDeletion" xml:space="preserve">Jump Slider to Deletion ({0} {1})</x:String>
+  <x:String x:Key="Text.Blame.JumpToRevision" xml:space="preserve">Jump Slider to {0} ({1})</x:String>
+  <x:String x:Key="Text.Blame.LatestRevision" xml:space="preserve">Latest Revision</x:String>
+  <x:String x:Key="Text.Blame.LineAlive" xml:space="preserve">Alive</x:String>
+  <x:String x:Key="Text.Blame.LineDeletedIn" xml:space="preserve">Deleted in {0}</x:String>
+  <x:String x:Key="Text.Blame.Mode.Incremental" xml:space="preserve">Incremental</x:String>
+  <x:String x:Key="Text.Blame.Mode.Incremental.Tip" xml:space="preserve">Incremental diffs: compare current revision against the previous revision inline</x:String>
+  <x:String x:Key="Text.Blame.Mode.Multiple" xml:space="preserve">Multiple</x:String>
+  <x:String x:Key="Text.Blame.Mode.Multiple.Tip" xml:space="preserve">Multiple revisions: display a range of revisions with added, deleted, and transient lines</x:String>
+  <x:String x:Key="Text.Blame.Mode.Single" xml:space="preserve">Single</x:String>
+  <x:String x:Key="Text.Blame.Mode.Single.Tip" xml:space="preserve">Single revision: display the file at one revision with full blame annotations</x:String>
+  <x:String x:Key="Text.Blame.NavBack" xml:space="preserve">Back (Alt+Left)</x:String>
+  <x:String x:Key="Text.Blame.NavForward" xml:space="preserve">Forward (Alt+Right)</x:String>
+  <x:String x:Key="Text.Blame.NextChange" xml:space="preserve">Next Change (Alt+Down)</x:String>
+  <x:String x:Key="Text.Blame.NextRevision" xml:space="preserve">Next Revision (])</x:String>
+  <x:String x:Key="Text.Blame.PrevChange" xml:space="preserve">Previous Change (Alt+Up)</x:String>
+  <x:String x:Key="Text.Blame.PrevRevision" xml:space="preserve">Previous Revision ([)</x:String>
+  <x:String x:Key="Text.Blame.Scale" xml:space="preserve">Scale:</x:String>
+  <x:String x:Key="Text.Blame.Scale.Commit" xml:space="preserve">Commit</x:String>
+  <x:String x:Key="Text.Blame.Scale.Date" xml:space="preserve">Date</x:String>
+  <x:String x:Key="Text.Blame.Scale.Revision" xml:space="preserve">Revision</x:String>
+  <x:String x:Key="Text.Blame.Scale.Tip" xml:space="preserve">Timeline scale unit (Revision #, Commit SHA, or Chronological Date)</x:String>
+  <x:String x:Key="Text.Blame.SearchRevisions" xml:space="preserve">Filter revisions by #num, SHA, author, or message...</x:String>
+  <x:String x:Key="Text.Blame.SelectedLineCommit" xml:space="preserve">Line Commit</x:String>
+  <x:String x:Key="Text.Blame.ShowAging" xml:space="preserve">Aging</x:String>
+  <x:String x:Key="Text.Blame.ShowAging.Tip" xml:space="preserve">Shade lines by age relative to the current revision (stronger = more recent)</x:String>
+  <x:String x:Key="Text.Blame.ShowAuthors" xml:space="preserve">Author</x:String>
+  <x:String x:Key="Text.Blame.ShowAuthors.Tip" xml:space="preserve">Show author column in gutter</x:String>
+  <x:String x:Key="Text.Blame.ShowCommitInGraph" xml:space="preserve">Show Commit {0} in Graph</x:String>
+  <x:String x:Key="Text.Blame.ShowDates" xml:space="preserve">Date</x:String>
+  <x:String x:Key="Text.Blame.ShowDates.Tip" xml:space="preserve">Show commit date column in gutter</x:String>
+  <x:String x:Key="Text.Blame.ShowInGraph" xml:space="preserve">Show in Graph</x:String>
+  <x:String x:Key="Text.Blame.ShowInGraph.Tip" xml:space="preserve">Navigate to this commit in the main repository commit graph</x:String>
+  <x:String x:Key="Text.Blame.ShowLifetimes" xml:space="preserve">Lifetimes</x:String>
+  <x:String x:Key="Text.Blame.ShowLifetimes.Tip" xml:space="preserve">Show graphical lifetime bars indicating how long each chunk existed in the file</x:String>
+  <x:String x:Key="Text.Blame.ShowLineNumbers.Tip" xml:space="preserve">Show line numbers</x:String>
+  <x:String x:Key="Text.Blame.ShowRevisions" xml:space="preserve">Rev</x:String>
+  <x:String x:Key="Text.Blame.ShowRevisions.Tip" xml:space="preserve">Show revision number and commit SHA column in gutter</x:String>
+  <x:String x:Key="Text.Blame.SliderRevision" xml:space="preserve">Slider Revision</x:String>
+  <x:String x:Key="Text.Blame.Summary.Lines" xml:space="preserve">{0} lines</x:String>
+  <x:String x:Key="Text.Blame.Summary.Revs" xml:space="preserve">{0} revs</x:String>
+  <x:String x:Key="Text.Blame.Tab.Details" xml:space="preserve">Details</x:String>
+  <x:String x:Key="Text.Blame.Tab.Diff" xml:space="preserve">Diff</x:String>
+  <x:String x:Key="Text.Blame.Tab.Revisions" xml:space="preserve">Revisions</x:String>
+  <x:String x:Key="Text.Blame.TimeLapseTitle" xml:space="preserve">Blame (Time-Lapse View)</x:String>
   <x:String x:Key="Text.Blame.Tips" xml:space="preserve">Holding Ctrl (on Windows/Linux) or ⌘ (on macOS) when clicking commit SHA will rebuild blame data based on that revision.</x:String>
+  <x:String x:Key="Text.Blame.ToggleDetailPane" xml:space="preserve">Toggle Commit Details Pane</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.Hint" xml:space="preserve">Click to inspect • Double-click to jump slider to this revision</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.LifetimeAlive" xml:space="preserve">Lifetime: {0} → {1} (still present)</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.LifetimeRange" xml:space="preserve">Lifetime: {0} → deleted in {1} ({2})</x:String>
+  <x:String x:Key="Text.Blame.TruncatedHistory" xml:space="preserve">Recent 2000 revs</x:String>
+  <x:String x:Key="Text.Blame.TruncatedHistory.Tip" xml:space="preserve">History starts from a truncated or shallow baseline.</x:String>
   <x:String x:Key="Text.Blame.TypeNotSupported" xml:space="preserve">BLAME ON THIS FILE IS NOT SUPPORTED!!!</x:String>
   <x:String x:Key="Text.BranchCM.Checkout" xml:space="preserve">Checkout ${0}$...</x:String>
   <x:String x:Key="Text.BranchCM.CheckoutAsWorktree" xml:space="preserve">Checkout ${0}$ as worktree...</x:String>

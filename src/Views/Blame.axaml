@@ -6,17 +6,117 @@
                     xmlns:vm="using:SourceGit.ViewModels"
                     xmlns:v="using:SourceGit.Views"
                     xmlns:c="using:SourceGit.Converters"
-                    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+                    mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
                     x:Class="SourceGit.Views.Blame"
                     x:DataType="vm:Blame"
                     x:Name="ThisControl"
                     Icon="/App.ico"
                     Title="{DynamicResource Text.Blame}"
-                    MinWidth="1280" MinHeight="720">
-  <Grid RowDefinitions="Auto,32,*,36">
-    <!-- TitleBar -->
+                    Width="1360" Height="840"
+                    MinWidth="1100" MinHeight="640">
+  <Window.Styles>
+    <Style Selector="RadioButton.tl_mode">
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Padding" Value="9,0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="PART_Bg"
+                  CornerRadius="4"
+                  Padding="{TemplateBinding Padding}"
+                  Background="{TemplateBinding Background}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^ TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
+        <Setter Property="FontSize" Value="12"/>
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#PART_Bg">
+        <Setter Property="Background" Value="{DynamicResource Brush.AccentHovered}"/>
+      </Style>
+      <Style Selector="^:pointerover TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.FG1}"/>
+      </Style>
+      <Style Selector="^:checked /template/ Border#PART_Bg">
+        <Setter Property="Background" Value="{DynamicResource Brush.Accent}"/>
+      </Style>
+      <Style Selector="^:checked TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+      </Style>
+    </Style>
+
+    <Style Selector="ToggleButton.tl_toggle">
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Padding" Value="7,0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border2}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="PART_Bg"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  Background="{TemplateBinding Background}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^ TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
+        <Setter Property="FontSize" Value="11.5"/>
+      </Style>
+      <Style Selector="^ Path">
+        <Setter Property="Fill" Value="{DynamicResource Brush.FG2}"/>
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#PART_Bg">
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+      </Style>
+      <Style Selector="^:pointerover TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.FG1}"/>
+      </Style>
+      <Style Selector="^:pointerover Path">
+        <Setter Property="Fill" Value="{DynamicResource Brush.FG1}"/>
+      </Style>
+      <Style Selector="^:checked /template/ Border#PART_Bg">
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+        <Setter Property="Background" Value="{DynamicResource Brush.Accent}"/>
+      </Style>
+      <Style Selector="^:checked TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+      </Style>
+      <Style Selector="^:checked Path">
+        <Setter Property="Fill" Value="White"/>
+      </Style>
+    </Style>
+
+    <Style Selector="Border.tl_divider">
+      <Setter Property="Width" Value="1"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="Margin" Value="6,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Background" Value="{DynamicResource Brush.Border2}"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <!-- Row 0: TitleBar -->
     <Grid Grid.Row="0" Height="28" IsVisible="{Binding !#ThisControl.UseSystemWindowFrame}">
-      <!-- Bottom border -->
       <Border Background="{DynamicResource Brush.TitleBar}"
               BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border2}"
               DoubleTapped="MaximizeOrRestoreWindow"
@@ -29,131 +129,745 @@
             IsVisible="{OnPlatform True, macOS=False}"/>
 
       <TextBlock Classes="bold"
-                 Text="{DynamicResource Text.Blame}"
+                 Text="{DynamicResource Text.Blame.TimeLapseTitle}"
                  HorizontalAlignment="Center" VerticalAlignment="Center"
                  IsHitTestVisible="False"/>
 
-      <!-- Caption Buttons (Windows/Linux) -->
       <v:CaptionButtons HorizontalAlignment="Right" IsVisible="{OnPlatform True, macOS=False}"/>
     </Grid>
 
-    <!-- File -->
-    <Border Grid.Row="1" Height="32" VerticalAlignment="Center">
-      <Grid Margin="8,0,0,0" ColumnDefinitions="Auto,*,Auto">
-        <Path Grid.Column="0"
-              Width="14" Height="14"
-              Data="{StaticResource Icons.File}"/>
+    <!-- Row 1: Perforce Time-Lapse Toolbar -->
+    <Border Grid.Row="1"
+            Background="{DynamicResource Brush.ToolBar}"
+            BorderThickness="0,0,0,1"
+            BorderBrush="{DynamicResource Brush.Border2}"
+            Padding="8,5">
+      <Grid ColumnDefinitions="*,Auto">
+        <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <!-- Mode Segmented Control (Single / Incremental / Multiple) -->
+          <Border CornerRadius="5"
+                  BorderThickness="1"
+                  BorderBrush="{DynamicResource Brush.Border2}"
+                  Background="{DynamicResource Brush.Contents}"
+                  Padding="2"
+                  Margin="0,1">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <RadioButton Classes="tl_mode"
+                           GroupName="TimeLapseModeGroup"
+                           IsChecked="{Binding IsSingleMode, Mode=TwoWay}"
+                           ToolTip.Tip="{DynamicResource Text.Blame.Mode.Single.Tip}">
+                <TextBlock Text="{DynamicResource Text.Blame.Mode.Single}"/>
+              </RadioButton>
+              <RadioButton Classes="tl_mode"
+                           GroupName="TimeLapseModeGroup"
+                           IsChecked="{Binding IsIncrementalMode, Mode=TwoWay}"
+                           ToolTip.Tip="{DynamicResource Text.Blame.Mode.Incremental.Tip}">
+                <TextBlock Text="{DynamicResource Text.Blame.Mode.Incremental}"/>
+              </RadioButton>
+              <RadioButton Classes="tl_mode"
+                           GroupName="TimeLapseModeGroup"
+                           IsChecked="{Binding IsMultipleMode, Mode=TwoWay}"
+                           ToolTip.Tip="{DynamicResource Text.Blame.Mode.Multiple.Tip}">
+                <TextBlock Text="{DynamicResource Text.Blame.Mode.Multiple}"/>
+              </RadioButton>
+            </StackPanel>
+          </Border>
 
-        <TextBlock Grid.Column="1"
-                   Margin="4,0,0,0"
-                   VerticalAlignment="Center"
-                   Text="{Binding File, Mode=OneWay}"/>
+          <Border Classes="tl_divider"/>
 
-        <Border Grid.Column="2"
-                Width="14" Height="14"
-                Margin="8,0"
-                Background="Transparent"
-                ToolTip.Tip="{DynamicResource Text.Blame.Tips}">
-          <Path Width="14" Height="14" Data="{StaticResource Icons.Info}"/>
-        </Border>
+          <!-- Timeline Scale Selector (Revision / Commit / Date) -->
+          <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,1" VerticalAlignment="Center">
+            <TextBlock Text="{DynamicResource Text.Blame.Scale}"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource Brush.FG2}"
+                       VerticalAlignment="Center"/>
+            <ComboBox Height="24" MinWidth="92" Padding="6,0" FontSize="11.5"
+                      SelectedIndex="{Binding SelectedScaleIndex, Mode=TwoWay}"
+                      ToolTip.Tip="{DynamicResource Text.Blame.Scale.Tip}">
+              <ComboBoxItem Content="{DynamicResource Text.Blame.Scale.Revision}"/>
+              <ComboBoxItem Content="{DynamicResource Text.Blame.Scale.Commit}"/>
+              <ComboBoxItem Content="{DynamicResource Text.Blame.Scale.Date}"/>
+            </ComboBox>
+          </StackPanel>
+
+          <Border Classes="tl_divider"/>
+
+          <!-- Visual Display Toggles (1:1 P4V Toolbar) -->
+          <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,1" VerticalAlignment="Center">
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowAging, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowAging.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ShowAging}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ColorByAuthor, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ColorByAuthor.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ColorByAuthor}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowLifetimes, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowLifetimes.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ShowLifetimes}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowRevisions, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowRevisions.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ShowRevisions}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowAuthors, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowAuthors.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ShowAuthors}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowDates, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowDates.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.ShowDates}"/>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowLineNumbers, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.ShowLineNumbers.Tip}">
+              <TextBlock Text="#"/>
+            </ToggleButton>
+          </StackPanel>
+
+          <Border Classes="tl_divider"/>
+
+          <!-- History Scope & Whitespace Toggles -->
+          <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,1" VerticalAlignment="Center">
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding ShowBranchHistory, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.BranchHistory.Tip}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Path Width="11" Height="11" Data="{StaticResource Icons.Branch}"/>
+                <TextBlock Text="{DynamicResource Text.Blame.BranchHistory}"/>
+              </StackPanel>
+            </ToggleButton>
+
+            <ToggleButton Classes="tl_toggle"
+                          IsChecked="{Binding IgnoreWhitespace, Mode=TwoWay}"
+                          ToolTip.Tip="{DynamicResource Text.Blame.IgnoreWhitespace}">
+              <StackPanel Orientation="Horizontal" Spacing="3">
+                <Path Width="11" Height="11" Data="{StaticResource Icons.Whitespace}"/>
+                <TextBlock Text="-w" FontFamily="{DynamicResource Fonts.Monospace}"/>
+              </StackPanel>
+            </ToggleButton>
+          </StackPanel>
+
+          <Border Classes="tl_divider"/>
+
+          <!-- Author Filter -->
+          <StackPanel Orientation="Horizontal" Spacing="3" Margin="0,1" VerticalAlignment="Center">
+            <Path Width="11" Height="11" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.User}"/>
+            <ComboBox Height="24" MinWidth="120" MaxWidth="180" Padding="6,0" FontSize="11.5"
+                      ItemsSource="{Binding AuthorOptions}"
+                      SelectedItem="{Binding SelectedAuthorOption, Mode=TwoWay}"
+                      ToolTip.Tip="{DynamicResource Text.Blame.AuthorFilter.Tip}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate DataType="vm:TimeLapseAuthorOption">
+                  <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis"/>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Classes="icon_button"
+                    Width="20" Height="20"
+                    IsVisible="{Binding HasAuthorFilter}"
+                    Command="{Binding ClearAuthorFilter}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.ClearAuthorFilter}">
+              <Path Width="11" Height="11" Data="{StaticResource Icons.Clear}"/>
+            </Button>
+          </StackPanel>
+        </WrapPanel>
+
+        <!-- Right Quick Action Buttons -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="8,0,0,0" VerticalAlignment="Center">
+          <Button Classes="icon_button"
+                  Width="26" Height="24"
+                  IsEnabled="{Binding HasChangesInSnapshot}"
+                  Click="OnPrevChangeClicked"
+                  ToolTip.Tip="{DynamicResource Text.Blame.PrevChange}">
+            <Path Width="12" Height="12" Data="{StaticResource Icons.Up}"/>
+          </Button>
+
+          <Button Classes="icon_button"
+                  Width="26" Height="24"
+                  IsEnabled="{Binding HasChangesInSnapshot}"
+                  Click="OnNextChangeClicked"
+                  ToolTip.Tip="{DynamicResource Text.Blame.NextChange}">
+            <Path Width="12" Height="12" Data="{StaticResource Icons.Down}"/>
+          </Button>
+
+          <Border Classes="tl_divider"/>
+
+          <Button Classes="icon_button"
+                  Width="26" Height="24"
+                  Click="OnFindClicked"
+                  ToolTip.Tip="{DynamicResource Text.Blame.Find}">
+            <Path Width="13" Height="13" Data="{StaticResource Icons.Search}"/>
+          </Button>
+
+          <Button Classes="icon_button"
+                  Width="26" Height="24"
+                  Click="OnGotoLineClicked"
+                  ToolTip.Tip="{DynamicResource Text.Blame.GotoLine}">
+            <Path Width="13" Height="13" Data="{StaticResource Icons.Hash}"/>
+          </Button>
+
+          <ToggleButton Classes="tl_toggle"
+                        Margin="4,0,0,0"
+                        IsChecked="{Binding ShowDetailPane, Mode=TwoWay}"
+                        ToolTip.Tip="{DynamicResource Text.Blame.ToggleDetailPane}">
+            <Path Width="12" Height="12" Data="{StaticResource Icons.CollapseToBottom}"/>
+          </ToggleButton>
+        </StackPanel>
       </Grid>
     </Border>
 
-    <!-- Body -->
-    <Grid Grid.Row="2">
-      <!-- Blame View -->
-      <v:BlameTextEditor x:Name="Editor"
-                         HorizontalScrollBarVisibility="Auto"
-                         VerticalScrollBarVisibility="Auto"
-                         Margin="4,0,4,4"
-                         BorderBrush="{DynamicResource Brush.Border2}"
-                         BorderThickness="1"
-                         Background="{DynamicResource Brush.Contents}"
-                         Foreground="{DynamicResource Brush.FG1}"
-                         FontFamily="{DynamicResource Fonts.Monospace}"
-                         FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
-                         TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
-                         File="{Binding File, Mode=OneWay}"
-                         BlameData="{Binding Data}"
-                         IsVisible="{Binding IsBinary, Converter={x:Static BoolConverters.Not}}">
-        <ToolTip.IsOpen>
-          <MultiBinding Converter="{x:Static BoolConverters.And}">
-            <Binding Path="$self.IsPointerOver"/>
-            <Binding Path="$self.(ToolTip.Tip)" Converter="{x:Static ObjectConverters.IsNotNull}"/>
-          </MultiBinding>
-        </ToolTip.IsOpen>
-      </v:BlameTextEditor>
+    <!-- Row 2: File Info + Timeline Step Bar + Perforce Time-Lapse Slider -->
+    <Border Grid.Row="2"
+            Background="{DynamicResource Brush.Window}"
+            BorderThickness="0,0,0,1"
+            BorderBrush="{DynamicResource Brush.Border2}"
+            Padding="8,4,8,4">
+      <Grid RowDefinitions="Auto,Auto">
+        <!-- File Path & Revision Stepper Strip -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,2">
+          <!-- Left: Back/Forward + File Path -->
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+            <Button Classes="icon_button"
+                    Width="22" Height="22"
+                    IsEnabled="{Binding CanBack}"
+                    Command="{Binding Back}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.NavBack}">
+              <Path Width="10" Height="10" Data="{StaticResource Icons.TriangleLeft}"/>
+            </Button>
 
-      <!-- Not supported mask (for binary files) -->
-      <StackPanel Orientation="Vertical"
-                  HorizontalAlignment="Center" VerticalAlignment="Center"
-                  IsVisible="{Binding IsBinary}">
-        <Path Width="64" Height="64" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Error}"/>
-        <TextBlock Margin="0,16,0,0" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{DynamicResource Brush.FG2}" Text="{DynamicResource Text.Blame.TypeNotSupported}"/>
-      </StackPanel>
+            <Button Classes="icon_button"
+                    Width="22" Height="22"
+                    IsEnabled="{Binding CanForward}"
+                    Command="{Binding Forward}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.NavForward}">
+              <Path Width="10" Height="10" Data="{StaticResource Icons.TriangleRight}"/>
+            </Button>
 
-      <!-- Loading -->
-      <v:LoadingIcon Width="48" Height="48" IsVisible="{Binding Data, Converter={x:Static ObjectConverters.IsNull}}"/>
-      <v:GotoLineBar x:Name="GotoLineBar"
-                     IsVisible="False"
-                     VerticalAlignment="Top" HorizontalAlignment="Center"
-                     Margin="0,4,0,0"
-                     Preview="OnGotoLinePreview"
-                     Closed="OnGotoLineClosed"/>
-    </Grid>
+            <Border Classes="tl_divider" Margin="4,0"/>
 
-    <!-- Option -->
-    <Grid Grid.Row="3" Height="32" ColumnDefinitions="*,Auto,Auto,520,Auto" VerticalAlignment="Top">
-      <CheckBox Grid.Column="0"
-                Margin="8,0,0,0"
-                Content="{DynamicResource Text.Blame.IgnoreWhitespace}"
-                IsChecked="{Binding IgnoreWhitespace, Mode=TwoWay}"
-                ToolTip.Tip="-w"/>
+            <Path Width="13" Height="13" Data="{StaticResource Icons.File}" VerticalAlignment="Center"/>
+          </StackPanel>
 
-      <Button Grid.Column="1"
-                Classes="icon_button"
-                IsEnabled="{Binding CanBack}"
-                Width="28"
-                Command="{Binding Back}">
-        <Path Width="12" Height="12" Data="{StaticResource Icons.TriangleLeft}"/>
-      </Button>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="6,0,8,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding File, Mode=OneWay}"
+                       FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding File, Mode=OneWay}"/>
 
-      <Button Grid.Column="2"
-              Classes="icon_button"
-              IsEnabled="{Binding CanForward}"
-              Width="28"
-              Command="{Binding Forward}">
-        <Path Width="12" Height="12" Data="{StaticResource Icons.TriangleRight}"/>
-      </Button>
+            <Border IsVisible="{Binding IsTruncated}"
+                    CornerRadius="3"
+                    Padding="5,1"
+                    Background="#30D97706"
+                    BorderBrush="#90D97706"
+                    BorderThickness="1"
+                    ToolTip.Tip="{DynamicResource Text.Blame.TruncatedHistory.Tip}">
+              <TextBlock Text="{DynamicResource Text.Blame.TruncatedHistory}"
+                         FontSize="10.5"
+                         Foreground="DarkOrange"/>
+            </Border>
+          </StackPanel>
 
-      <Border Grid.Column="3" Padding="6,0" Margin="0,2" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}" Background="#20000000">
-        <ContentControl Content="{Binding Revision, Mode=OneWay}">
-          <ContentControl.DataTemplates>
-            <DataTemplate DataType="m:Commit">
-              <Grid ColumnDefinitions="Auto,*">
-                <TextBlock Grid.Column="0"
-                           FontWeight="Bold"
-                           Margin="0,0,6,0"
+          <!-- Right: Step Buttons (|< <  [Revision Status]  > >|) -->
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center"
+                      IsVisible="{Binding HasRevisions}">
+            <Button Classes="icon_button"
+                    Width="24" Height="22"
+                    IsEnabled="{Binding CanGotoPrev}"
+                    Command="{Binding GotoFirstRevision}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.FirstRevision}">
+              <Path Width="11" Height="11" Data="M160 128h128v768H160zM864 160v704L352 512z"/>
+            </Button>
+
+            <Button Classes="icon_button"
+                    Width="24" Height="22"
+                    IsEnabled="{Binding CanGotoPrev}"
+                    Command="{Binding GotoPrevRevision}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.PrevRevision}">
+              <Path Width="10" Height="10" Data="{StaticResource Icons.TriangleLeft}"/>
+            </Button>
+
+            <Border Padding="8,2"
+                    Margin="2,0"
+                    CornerRadius="4"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource Brush.Border2}"
+                    Background="{DynamicResource Brush.Contents}">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="{Binding SliderSummary}"
                            FontFamily="{DynamicResource Fonts.Monospace}"
-                           Text="{Binding SHA, Converter={x:Static c:StringConverters.ToShortSHA}, Mode=OneWay}"/>
+                           FontSize="11.5"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource Brush.Accent}"/>
 
-                <TextBlock Grid.Column="1"
-                           Text="{Binding Subject}"
-                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding CurrentRevision.MiniSHA, FallbackValue=''}"
+                           FontFamily="{DynamicResource Fonts.Monospace}"
+                           FontSize="11.5"
+                           Foreground="DarkOrange"
+                           IsVisible="{Binding CurrentRevision, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+                <TextBlock Text="{Binding CurrentRevision.Subject, FallbackValue=''}"
+                           MaxWidth="320"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource Brush.FG2}"
+                           TextTrimming="CharacterEllipsis"
+                           IsVisible="{Binding CurrentRevision, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+              </StackPanel>
+            </Border>
+
+            <Button Classes="icon_button"
+                    Width="24" Height="22"
+                    IsEnabled="{Binding CanGotoNext}"
+                    Command="{Binding GotoNextRevision}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.NextRevision}">
+              <Path Width="10" Height="10" Data="{StaticResource Icons.TriangleRight}"/>
+            </Button>
+
+            <Button Classes="icon_button"
+                    Width="24" Height="22"
+                    IsEnabled="{Binding CanGotoNext}"
+                    Command="{Binding GotoLatestRevision}"
+                    ToolTip.Tip="{DynamicResource Text.Blame.LatestRevision}">
+              <Path Width="11" Height="11" Data="M736 128h128v768H736zM160 160l512 352-512 352z"/>
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <!-- Perforce Interactive Timeline Slider -->
+        <v:TimeLapseSlider Grid.Row="1"
+                           x:Name="TimelineSlider"
+                           Data="{Binding Data}"
+                           Mode="{Binding Mode}"
+                           Scale="{Binding Scale}"
+                           ShowBranchTrack="{Binding ShowBranchHistory}"
+                           StartRevIndex="{Binding StartRevIndex, Mode=TwoWay}"
+                           EndRevIndex="{Binding EndRevIndex, Mode=TwoWay}"
+                           SelectedLineBirthRev="{Binding SelectedLineBirthRev}"
+                           SelectedLineDeathRev="{Binding SelectedLineDeathRev}"
+                           AuthorFilter="{Binding AuthorFilter}"
+                           IsVisible="{Binding HasRevisions}"/>
+      </Grid>
+    </Border>
+
+    <!-- Row 3: Split Body (Code Area + Resizable Bottom Changelist Detail Pane) -->
+    <Grid Grid.Row="3" x:Name="BodySplitGrid">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" MinHeight="200"/>
+        <RowDefinition Height="4"/>
+        <RowDefinition Height="215" MinHeight="120"/>
+      </Grid.RowDefinitions>
+
+      <!-- Top Pane: Time-Lapse Code Editor + Overview Minimap Ruler -->
+      <Grid Grid.Row="0">
+        <Border Margin="4,4,4,0"
+                BorderBrush="{DynamicResource Brush.Border2}"
+                BorderThickness="1"
+                Background="{DynamicResource Brush.Contents}"
+                IsVisible="{Binding IsBinary, Converter={x:Static BoolConverters.Not}}">
+          <Grid ColumnDefinitions="*,Auto">
+            <v:TimeLapseEditor Grid.Column="0"
+                               x:Name="Editor"
+                               HorizontalScrollBarVisibility="Auto"
+                               VerticalScrollBarVisibility="Auto"
+                               BorderThickness="0"
+                               Background="{DynamicResource Brush.Contents}"
+                               Foreground="{DynamicResource Brush.FG1}"
+                               BorderBrush="{DynamicResource Brush.Border2}"
+                               FontFamily="{DynamicResource Fonts.Monospace}"
+                               FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize}"
+                               TabWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth}"
+                               File="{Binding File, Mode=OneWay}"
+                               Snapshot="{Binding Snapshot}"
+                               ColorMode="{Binding ColorMode}"
+                               Scale="{Binding Scale}"
+                               ShowRevisions="{Binding ShowRevisions}"
+                               ShowLifetimes="{Binding ShowLifetimes}"
+                               ShowAuthors="{Binding ShowAuthors}"
+                               ShowDates="{Binding ShowDates}"
+                               ShowLineNumbersColumn="{Binding ShowLineNumbers}"
+                               SelectedCommitSHA="{Binding SelectedCommitSHA}"
+                               AuthorFilter="{Binding AuthorFilter}"/>
+
+            <v:TimeLapseOverviewBar Grid.Column="1"
+                                    x:Name="OverviewBar"
+                                    Snapshot="{Binding Snapshot}"
+                                    SelectedCommitSHA="{Binding SelectedCommitSHA}"
+                                    AuthorFilter="{Binding AuthorFilter}"/>
+          </Grid>
+        </Border>
+
+        <!-- Binary Not Supported Mask -->
+        <StackPanel Orientation="Vertical"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    IsVisible="{Binding IsBinary}">
+          <Path Width="64" Height="64" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Error}"/>
+          <TextBlock Margin="0,16,0,0" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"
+                     Foreground="{DynamicResource Brush.FG2}"
+                     Text="{DynamicResource Text.Blame.TypeNotSupported}"/>
+        </StackPanel>
+
+        <!-- Loading Indicator -->
+        <v:LoadingIcon Width="48" Height="48" IsVisible="{Binding IsLoading}"/>
+
+        <!-- Ctrl+G Goto Line Bar -->
+        <v:GotoLineBar x:Name="GotoLineBar"
+                       IsVisible="False"
+                       VerticalAlignment="Top" HorizontalAlignment="Center"
+                       Margin="0,8,0,0"
+                       Preview="OnGotoLinePreview"
+                       Closed="OnGotoLineClosed"/>
+      </Grid>
+
+      <!-- Splitter -->
+      <GridSplitter Grid.Row="1"
+                    x:Name="DetailSplitter"
+                    ResizeDirection="Rows"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    Background="Transparent"
+                    Focusable="False"
+                    IsVisible="{Binding ShowDetailPane}"/>
+
+      <!-- Bottom Pane: Perforce Changelist / Revision Details, Diff, and Revisions Table -->
+      <Border Grid.Row="2"
+              x:Name="DetailPaneBorder"
+              Margin="4,0,4,4"
+              BorderBrush="{DynamicResource Brush.Border2}"
+              BorderThickness="1"
+              Background="{DynamicResource Brush.Contents}"
+              IsVisible="{Binding ShowDetailPane}">
+        <Grid RowDefinitions="Auto,*">
+          <!-- Inspected Commit Summary Header Bar -->
+          <Border Grid.Row="0"
+                  Background="{DynamicResource Brush.ToolBar}"
+                  BorderBrush="{DynamicResource Brush.Border2}"
+                  BorderThickness="0,0,0,1"
+                  Padding="8,4">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
+                          IsVisible="{Binding InspectedRevision, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <!-- Badge: Line's Commit vs Slider Revision -->
+                <Border CornerRadius="3" Padding="6,1"
+                        Background="{DynamicResource Brush.Accent}"
+                        IsVisible="{Binding IsInspectingClickedLine}">
+                  <TextBlock Text="{DynamicResource Text.Blame.SelectedLineCommit}"
+                             FontSize="11" FontWeight="Bold" Foreground="White"/>
+                </Border>
+                <Border CornerRadius="3" Padding="6,1"
+                        Background="{DynamicResource Brush.Badge}"
+                        IsVisible="{Binding !IsInspectingClickedLine}">
+                  <TextBlock Text="{DynamicResource Text.Blame.SliderRevision}"
+                             FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Brush.BadgeFG}"/>
+                </Border>
+
+                <!-- Revision Number -->
+                <TextBlock Text="{Binding InspectedRevision.NumberLabel, FallbackValue=''}"
+                           FontFamily="{DynamicResource Fonts.Monospace}"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource Brush.Accent}"/>
+
+                <!-- Clickable Commit SHA -->
+                <TextBlock Text="{Binding InspectedRevision.ShortSHA, FallbackValue=''}"
+                           FontFamily="{DynamicResource Fonts.Monospace}"
+                           Foreground="DarkOrange"
+                           TextDecorations="Underline"
+                           Cursor="Hand"
+                           PointerPressed="OnInspectedShaPressed"
+                           ToolTip.Tip="{DynamicResource Text.Blame.ShowInGraph.Tip}"/>
+
+                <!-- Copy SHA -->
+                <Button Classes="icon_button"
+                        Width="20" Height="20"
+                        Click="OnCopyInspectedShaClicked"
+                        ToolTip.Tip="{DynamicResource Text.Blame.CopySHA}">
+                  <Path Width="11" Height="11" Data="{StaticResource Icons.Copy}"/>
+                </Button>
+
+                <!-- Author Avatar + Name -->
+                <v:Avatar Width="16" Height="16"
+                          VerticalAlignment="Center"
+                          IsHitTestVisible="False"
+                          User="{Binding InspectedRevision.Author}"/>
+                <TextBlock Text="{Binding InspectedRevision.Author.Name, FallbackValue=''}"
+                           FontWeight="SemiBold"/>
+
+                <!-- Timestamp -->
+                <v:DateTimePresenter Timestamp="{Binding InspectedRevision.AuthorTime, FallbackValue=0}"
+                                     Foreground="{DynamicResource Brush.FG2}"/>
+
+                <!-- +/- Stats -->
+                <Border CornerRadius="3" Padding="5,1" Background="#18000000" BorderBrush="{DynamicResource Brush.Border2}" BorderThickness="1">
+                  <TextBlock Text="{Binding InspectedRevision.ChangeSummary, FallbackValue=''}"
+                             FontFamily="{DynamicResource Fonts.Monospace}"
+                             FontSize="11"/>
+                </Border>
+
+                <!-- Line Lifetime Span (when a line is clicked) -->
+                <Border CornerRadius="3" Padding="6,1"
+                        Background="#28D97706"
+                        BorderBrush="#80D97706"
+                        BorderThickness="1"
+                        IsVisible="{Binding SelectedLineLifetimeText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  <TextBlock Text="{Binding SelectedLineLifetimeText}"
+                             FontFamily="{DynamicResource Fonts.Monospace}"
+                             FontSize="11"/>
+                </Border>
+              </StackPanel>
+
+              <!-- Right Actions on Inspected Commit -->
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                          IsVisible="{Binding InspectedRevision, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Button Classes="flat"
+                        Height="22" Padding="8,0" FontSize="11"
+                        Command="{Binding JumpSliderToInspected}"
+                        IsVisible="{Binding CanJumpSliderToInspected}">
+                  <TextBlock Text="{DynamicResource Text.Blame.JumpSliderHere}" FontSize="11"/>
+                </Button>
+
+                <Button Classes="flat"
+                        Height="22" Padding="8,0" FontSize="11"
+                        Command="{Binding JumpSliderBeforeInspected}"
+                        IsEnabled="{Binding CanJumpBeforeInspected}"
+                        ToolTip.Tip="{DynamicResource Text.Blame.BlameOnPreviousRevision}">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Path Width="11" Height="11" Data="{StaticResource Icons.GotoParent}"/>
+                    <TextBlock Text="{DynamicResource Text.Blame.InspectBefore}" FontSize="11"/>
+                  </StackPanel>
+                </Button>
+
+                <Button Classes="flat"
+                        Height="22" Padding="8,0" FontSize="11"
+                        Command="{Binding NavigateToInspectedCommitInRepo}"
+                        ToolTip.Tip="{DynamicResource Text.Blame.ShowInGraph.Tip}">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Path Width="11" Height="11" Data="{StaticResource Icons.Commit}"/>
+                    <TextBlock Text="{DynamicResource Text.Blame.ShowInGraph}" FontSize="11"/>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- Detail Tabs: Details / Revision Diff / Revisions History -->
+          <TabControl Grid.Row="1"
+                      Padding="0"
+                      SelectedIndex="{Binding SelectedDetailTabIndex, Mode=TwoWay}">
+            <!-- Tab 1: Commit Message & Metadata -->
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Path Width="11" Height="11" Data="{StaticResource Icons.Detail}"/>
+                  <TextBlock Text="{DynamicResource Text.Blame.Tab.Details}" FontSize="12"/>
+                </StackPanel>
+              </TabItem.Header>
+
+              <Grid ColumnDefinitions="*,Auto" Margin="10,6">
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                  <SelectableTextBlock Text="{Binding InspectedCommitMessage}"
+                                       FontFamily="{DynamicResource Fonts.Monospace}"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Top"/>
+                </ScrollViewer>
+
+                <Border Grid.Column="1"
+                        Width="320"
+                        Margin="12,0,0,0"
+                        Padding="10,2,0,2"
+                        BorderThickness="1,0,0,0"
+                        BorderBrush="{DynamicResource Brush.Border2}"
+                        IsVisible="{Binding InspectedRevision, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="6">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="info_label" Text="{DynamicResource Text.Blame.Field.Path}" Width="66"/>
+                        <TextBlock Text="{Binding InspectedRevision.Path, FallbackValue=''}"
+                                   FontFamily="{DynamicResource Fonts.Monospace}"
+                                   FontSize="11.5"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="225"/>
+                      </StackPanel>
+
+                      <StackPanel Orientation="Horizontal" Spacing="6"
+                                  IsVisible="{Binding InspectedRevision.IsRenamed, FallbackValue=False}">
+                        <TextBlock Classes="info_label" Text="{DynamicResource Text.Blame.Field.RenamedFrom}" Width="66"/>
+                        <TextBlock Text="{Binding InspectedRevision.OriginalPath, FallbackValue=''}"
+                                   FontFamily="{DynamicResource Fonts.Monospace}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource Brush.FG2}"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="225"/>
+                      </StackPanel>
+
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="info_label" Text="{DynamicResource Text.Blame.Field.Commit}" Width="66"/>
+                        <SelectableTextBlock Text="{Binding InspectedRevision.SHA, FallbackValue=''}"
+                                             FontFamily="{DynamicResource Fonts.Monospace}"
+                                             FontSize="11"
+                                             Foreground="{DynamicResource Brush.FG2}"
+                                             TextWrapping="Wrap"
+                                             MaxWidth="225"/>
+                      </StackPanel>
+
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="info_label" Text="{DynamicResource Text.Blame.Field.Author}" Width="66"/>
+                        <TextBlock Text="{Binding InspectedRevision.Author, FallbackValue=''}"
+                                   FontSize="11.5"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="225"/>
+                      </StackPanel>
+
+                      <StackPanel Orientation="Horizontal" Spacing="6"
+                                  IsVisible="{Binding InspectedRevision.HasDecorators, FallbackValue=False}">
+                        <TextBlock Classes="info_label" Text="{DynamicResource Text.Blame.Field.Refs}" Width="66"/>
+                        <ItemsControl ItemsSource="{Binding InspectedRevision.Decorators}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="m:Decorator">
+                              <Border CornerRadius="3" Padding="5,1" Margin="0,0,4,4"
+                                      Background="{DynamicResource Brush.Badge}">
+                                <TextBlock Text="{Binding Name}" FontSize="10.5" Foreground="{DynamicResource Brush.BadgeFG}"/>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </StackPanel>
+                  </ScrollViewer>
+                </Border>
               </Grid>
-            </DataTemplate>
-          </ContentControl.DataTemplates>
-        </ContentControl>
-      </Border>
+            </TabItem>
 
-      <Button Grid.Column="4"
-              Classes="icon_button"
-              IsEnabled="{Binding PrevRevision, Converter={x:Static ObjectConverters.IsNotNull}}"
-              Width="28" Margin="4,0"
-              Command="{Binding GotoPrevRevision}"
-              ToolTip.Tip="{DynamicResource Text.Blame.BlameOnPreviousRevision}">
-        <Path Width="14" Height="14" Data="{StaticResource Icons.GotoParent}"/>
-      </Button>
+            <!-- Tab 2: File Diff in Inspected Revision -->
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Path Width="11" Height="11" Data="{StaticResource Icons.Diff}"/>
+                  <TextBlock Text="{DynamicResource Text.Blame.Tab.Diff}" FontSize="12"/>
+                </StackPanel>
+              </TabItem.Header>
+
+              <ContentControl Content="{Binding InspectedDiff}">
+                <ContentControl.DataTemplates>
+                  <DataTemplate DataType="vm:DiffContext">
+                    <v:DiffView/>
+                  </DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+            </TabItem>
+
+            <!-- Tab 3: All Revisions List (Quick Search & Jump) -->
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Path Width="11" Height="11" Data="{StaticResource Icons.Histories}"/>
+                  <TextBlock Text="{DynamicResource Text.Blame.Tab.Revisions}" FontSize="12"/>
+                  <Border CornerRadius="8" Padding="5,0" Background="{DynamicResource Brush.Badge}" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding TotalRevisions}" FontSize="10" Foreground="{DynamicResource Brush.BadgeFG}"/>
+                  </Border>
+                </StackPanel>
+              </TabItem.Header>
+
+              <Grid RowDefinitions="Auto,*">
+                <TextBox Grid.Row="0"
+                         Height="24"
+                         Margin="6,4"
+                         CornerRadius="4"
+                         Text="{Binding RevisionFilter, Mode=TwoWay}"
+                         Watermark="{DynamicResource Text.Blame.SearchRevisions}">
+                  <TextBox.InnerLeftContent>
+                    <Path Width="12" Height="12" Margin="6,0,2,0" Fill="{DynamicResource Brush.FG2}" Data="{StaticResource Icons.Search}"/>
+                  </TextBox.InnerLeftContent>
+                  <TextBox.InnerRightContent>
+                    <Button Classes="icon_button"
+                            Width="18" Height="18" Margin="0,0,4,0"
+                            IsVisible="{Binding RevisionFilter, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                            Command="{Binding ClearRevisionFilter}">
+                      <Path Width="11" Height="11" Data="{StaticResource Icons.Clear}"/>
+                    </Button>
+                  </TextBox.InnerRightContent>
+                </TextBox>
+
+                <ListBox Grid.Row="1"
+                         x:Name="RevisionsListBox"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ItemsSource="{Binding FilteredRevisions}"
+                         SelectionMode="Single"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Tapped="OnRevisionListTapped">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                      <Setter Property="Margin" Value="0"/>
+                      <Setter Property="Padding" Value="8,2"/>
+                      <Setter Property="MinHeight" Value="24"/>
+                    </Style>
+                  </ListBox.Styles>
+
+                  <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <VirtualizingStackPanel Orientation="Vertical"/>
+                    </ItemsPanelTemplate>
+                  </ListBox.ItemsPanel>
+
+                  <ListBox.ItemTemplate>
+                    <DataTemplate DataType="m:TimeLapseRevision">
+                      <Grid ColumnDefinitions="52,72,130,90,72,*" Background="Transparent">
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding NumberLabel}"
+                                   FontFamily="{DynamicResource Fonts.Monospace}"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource Brush.Accent}"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding MiniSHA}"
+                                   FontFamily="{DynamicResource Fonts.Monospace}"
+                                   Foreground="DarkOrange"/>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" Margin="0,0,6,0">
+                          <v:Avatar Width="14" Height="14" VerticalAlignment="Center" IsHitTestVisible="False" User="{Binding Author}"/>
+                          <TextBlock Text="{Binding Author.Name}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+
+                        <v:DateTimePresenter Grid.Column="3"
+                                             ShowDateOnly="True"
+                                             FontFeatures="+tnum"
+                                             Timestamp="{Binding AuthorTime}"
+                                             Foreground="{DynamicResource Brush.FG2}"/>
+
+                        <TextBlock Grid.Column="4"
+                                   Text="{Binding ChangeSummary}"
+                                   FontFamily="{DynamicResource Fonts.Monospace}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource Brush.FG2}"/>
+
+                        <TextBlock Grid.Column="5"
+                                   Text="{Binding Subject}"
+                                   TextTrimming="CharacterEllipsis"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </TabItem>
+          </TabControl>
+        </Grid>
+      </Border>
     </Grid>
   </Grid>
 </v:ChromelessWindow>

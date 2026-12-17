@@ -59,9 +59,80 @@
   <x:String x:Key="Text.Bisect.WaitingForFirstGood">二分定位进行中。请标记当前的提交是【正确】还是【错误】，然后检出另一个提交。</x:String>
   <x:String x:Key="Text.Bisect.WaitingForMark">二分定位进行中。当前提交是【正确】还是【错误】？</x:String>
   <x:String x:Key="Text.Blame" xml:space="preserve">逐行追溯(blame)</x:String>
+  <x:String x:Key="Text.Blame.AllAuthors" xml:space="preserve">全部作者</x:String>
+  <x:String x:Key="Text.Blame.AuthorFilter.Tip" xml:space="preserve">按作者高亮并筛选提交</x:String>
   <x:String x:Key="Text.Blame.BlameOnPreviousRevision" xml:space="preserve">对当前版本的前一版本执行逐行追溯操作</x:String>
+  <x:String x:Key="Text.Blame.BranchHistory" xml:space="preserve">分支历史</x:String>
+  <x:String x:Key="Text.Blame.BranchHistory.Tip" xml:space="preserve">切换分支完整历史（跨合并追踪原始提交）与直接历史（仅第一父提交 --first-parent）</x:String>
+  <x:String x:Key="Text.Blame.ClearAuthorFilter" xml:space="preserve">清除作者筛选</x:String>
+  <x:String x:Key="Text.Blame.ColorByAuthor" xml:space="preserve">按作者着色</x:String>
+  <x:String x:Key="Text.Blame.ColorByAuthor.Tip" xml:space="preserve">按代码作者使用不同颜色区分代码块</x:String>
+  <x:String x:Key="Text.Blame.CopySHA" xml:space="preserve">复制提交哈希</x:String>
+  <x:String x:Key="Text.Blame.Field.Author" xml:space="preserve">作者 ：</x:String>
+  <x:String x:Key="Text.Blame.Field.Commit" xml:space="preserve">提交 ：</x:String>
+  <x:String x:Key="Text.Blame.Field.Path" xml:space="preserve">路径 ：</x:String>
+  <x:String x:Key="Text.Blame.Field.Refs" xml:space="preserve">引用 ：</x:String>
+  <x:String x:Key="Text.Blame.Field.RenamedFrom" xml:space="preserve">重命名自 ：</x:String>
+  <x:String x:Key="Text.Blame.FilterByAuthor" xml:space="preserve">筛选作者：{0}</x:String>
+  <x:String x:Key="Text.Blame.Find" xml:space="preserve">文件内搜索 (Ctrl+F)</x:String>
+  <x:String x:Key="Text.Blame.FirstRevision" xml:space="preserve">首个版本 (#1)</x:String>
+  <x:String x:Key="Text.Blame.GotoLine" xml:space="preserve">跳转到行 (Ctrl+G)</x:String>
   <x:String x:Key="Text.Blame.IgnoreWhitespace">忽略空白符变化</x:String>
+  <x:String x:Key="Text.Blame.InspectBefore" xml:space="preserve">查看改动前</x:String>
+  <x:String x:Key="Text.Blame.JumpBeforeRevision" xml:space="preserve">跳转到本次改动前 ({0} {1})</x:String>
+  <x:String x:Key="Text.Blame.JumpSliderHere" xml:space="preserve">滑块跳转到此版本</x:String>
+  <x:String x:Key="Text.Blame.JumpToDeletion" xml:space="preserve">滑块跳转到删除版本 ({0} {1})</x:String>
+  <x:String x:Key="Text.Blame.JumpToRevision" xml:space="preserve">滑块跳转到 {0} ({1})</x:String>
+  <x:String x:Key="Text.Blame.LatestRevision" xml:space="preserve">最新版本</x:String>
+  <x:String x:Key="Text.Blame.LineAlive" xml:space="preserve">保留至今</x:String>
+  <x:String x:Key="Text.Blame.LineDeletedIn" xml:space="preserve">在 {0} 中删除</x:String>
+  <x:String x:Key="Text.Blame.Mode.Incremental" xml:space="preserve">增量差异</x:String>
+  <x:String x:Key="Text.Blame.Mode.Incremental.Tip" xml:space="preserve">增量差异模式：内联高亮显示当前版本相对上一版本的增删改</x:String>
+  <x:String x:Key="Text.Blame.Mode.Multiple" xml:space="preserve">多版本区间</x:String>
+  <x:String x:Key="Text.Blame.Mode.Multiple.Tip" xml:space="preserve">多版本区间模式：使用双滑块查看一段版本区间内所有新增、删除与临时行</x:String>
+  <x:String x:Key="Text.Blame.Mode.Single" xml:space="preserve">单版本</x:String>
+  <x:String x:Key="Text.Blame.Mode.Single.Tip" xml:space="preserve">单版本模式：显示滑块所选单个版本的完整追溯视图</x:String>
+  <x:String x:Key="Text.Blame.NavBack" xml:space="preserve">后退 (Alt+Left)</x:String>
+  <x:String x:Key="Text.Blame.NavForward" xml:space="preserve">前进 (Alt+Right)</x:String>
+  <x:String x:Key="Text.Blame.NextChange" xml:space="preserve">下一处改动 (Alt+Down)</x:String>
+  <x:String x:Key="Text.Blame.NextRevision" xml:space="preserve">下一个版本 (])</x:String>
+  <x:String x:Key="Text.Blame.PrevChange" xml:space="preserve">上一处改动 (Alt+Up)</x:String>
+  <x:String x:Key="Text.Blame.PrevRevision" xml:space="preserve">上一个版本 ([)</x:String>
+  <x:String x:Key="Text.Blame.Scale" xml:space="preserve">刻度：</x:String>
+  <x:String x:Key="Text.Blame.Scale.Commit" xml:space="preserve">提交哈希</x:String>
+  <x:String x:Key="Text.Blame.Scale.Date" xml:space="preserve">提交日期</x:String>
+  <x:String x:Key="Text.Blame.Scale.Revision" xml:space="preserve">版本号</x:String>
+  <x:String x:Key="Text.Blame.Scale.Tip" xml:space="preserve">时间轴刻度单位（版本号 #、提交哈希或按时间比例分布的日期）</x:String>
+  <x:String x:Key="Text.Blame.SearchRevisions" xml:space="preserve">按版本号、哈希、作者或提交信息筛选历史版本...</x:String>
+  <x:String x:Key="Text.Blame.SelectedLineCommit" xml:space="preserve">所选行提交</x:String>
+  <x:String x:Key="Text.Blame.ShowAging" xml:space="preserve">新旧着色</x:String>
+  <x:String x:Key="Text.Blame.ShowAging.Tip" xml:space="preserve">按改动新旧程度渐变着色（颜色越深表示改动越接近当前版本）</x:String>
+  <x:String x:Key="Text.Blame.ShowAuthors" xml:space="preserve">作者</x:String>
+  <x:String x:Key="Text.Blame.ShowAuthors.Tip" xml:space="preserve">在左侧边栏显示作者列</x:String>
+  <x:String x:Key="Text.Blame.ShowCommitInGraph" xml:space="preserve">在提交图中定位 {0}</x:String>
+  <x:String x:Key="Text.Blame.ShowDates" xml:space="preserve">日期</x:String>
+  <x:String x:Key="Text.Blame.ShowDates.Tip" xml:space="preserve">在左侧边栏显示提交日期列</x:String>
+  <x:String x:Key="Text.Blame.ShowInGraph" xml:space="preserve">在提交图中查看</x:String>
+  <x:String x:Key="Text.Blame.ShowInGraph.Tip" xml:space="preserve">在主窗口的提交历史图中定位该提交</x:String>
+  <x:String x:Key="Text.Blame.ShowLifetimes" xml:space="preserve">生命周期</x:String>
+  <x:String x:Key="Text.Blame.ShowLifetimes.Tip" xml:space="preserve">显示 Perforce 风格生命周期条，直观展示每段代码的引入与存活区间</x:String>
+  <x:String x:Key="Text.Blame.ShowLineNumbers.Tip" xml:space="preserve">显示行号</x:String>
+  <x:String x:Key="Text.Blame.ShowRevisions" xml:space="preserve">版本</x:String>
+  <x:String x:Key="Text.Blame.ShowRevisions.Tip" xml:space="preserve">在左侧边栏显示版本号与提交哈希</x:String>
+  <x:String x:Key="Text.Blame.SliderRevision" xml:space="preserve">当前滑块版本</x:String>
+  <x:String x:Key="Text.Blame.Summary.Lines" xml:space="preserve">{0} 行</x:String>
+  <x:String x:Key="Text.Blame.Summary.Revs" xml:space="preserve">{0} 个版本</x:String>
+  <x:String x:Key="Text.Blame.Tab.Details" xml:space="preserve">提交详情</x:String>
+  <x:String x:Key="Text.Blame.Tab.Diff" xml:space="preserve">改动差异</x:String>
+  <x:String x:Key="Text.Blame.Tab.Revisions" xml:space="preserve">版本列表</x:String>
+  <x:String x:Key="Text.Blame.TimeLapseTitle" xml:space="preserve">逐行追溯 (Time-Lapse View)</x:String>
   <x:String x:Key="Text.Blame.Tips" xml:space="preserve">按住 Ctrl (Windows及Linux平台) 或 ⌘ (macOS平台) 键并点击提交哈希将基于所选的提交重新计算逐行追溯</x:String>
+  <x:String x:Key="Text.Blame.ToggleDetailPane" xml:space="preserve">展开/收起底部提交详情面板</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.Hint" xml:space="preserve">单击查看提交详情 • 双击将时间轴滑块跳转到该版本</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.LifetimeAlive" xml:space="preserve">生命周期：{0} → {1}（保留至今）</x:String>
+  <x:String x:Key="Text.Blame.Tooltip.LifetimeRange" xml:space="preserve">生命周期：{0} → 在 {1} ({2}) 中删除/改写</x:String>
+  <x:String x:Key="Text.Blame.TruncatedHistory" xml:space="preserve">仅加载最近 2000 个版本</x:String>
+  <x:String x:Key="Text.Blame.TruncatedHistory.Tip" xml:space="preserve">历史记录从浅克隆或截断基线处开始。</x:String>
   <x:String x:Key="Text.Blame.TypeNotSupported" xml:space="preserve">选中文件不支持该操作!!!</x:String>
   <x:String x:Key="Text.BranchCM.Checkout" xml:space="preserve">检出(checkout) ${0}$...</x:String>
   <x:String x:Key="Text.BranchCM.CheckoutAsWorktree" xml:space="preserve">检出 ${0}$ 为新工作树...</x:String>
